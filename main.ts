@@ -4,7 +4,7 @@
 // costs ~26 bps in fees, slippage and price impact, so fast signals churn
 // themselves to death. This bot only trades the slow trend: it goes long
 // with its full cash when the 60-bar EMA of closes crosses above the
-// 180-bar EMA, and exits when the cross reverses, when price trails 150 bps
+// 210-bar EMA, and exits when the cross reverses, when price trails 150 bps
 // off its peak since entry, or when it falls 200 bps under the entry price.
 // In a downtrend or a chop it simply holds cash. It never shorts, never
 // uses leverage, never reads the clock or the environment, and every
@@ -16,7 +16,7 @@ import type { BarsState, Batch, OrderInput } from './vendor/makefun-bars.ts';
 
 const SYMBOL = 'CBBTC';
 const FAST_LEN = 60;
-const SLOW_LEN = 180;
+const SLOW_LEN = 210;
 const TRAIL_BPS = 150;
 const STOP_BPS = 200;
 const MAX_SLIPPAGE_BPS = 300;
